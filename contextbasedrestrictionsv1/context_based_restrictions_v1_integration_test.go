@@ -1408,7 +1408,7 @@ var _ = Describe(`ContextBasedRestrictionsV1 Integration Tests`, func() {
 			response, err := contextBasedRestrictionsService.DeleteZoneAssignment(deleteZoneAssignmentOptions)
 
 			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(BeElementOf(200, 204))
+			Expect(response.StatusCode).To(Equal(200))
 
 			// The deletion is processed asynchronously, and a zone can't be deleted while an
 			// assignment still references it. Wait until the assignment is gone (404).

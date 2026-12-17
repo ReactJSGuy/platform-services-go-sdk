@@ -68,14 +68,13 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CONTEXT_BASED_RESTRICTIONS_URL": "https://contextbasedrestrictionsv1/api",
+				"CONTEXT_BASED_RESTRICTIONS_URL":       "https://contextbasedrestrictionsv1/api",
 				"CONTEXT_BASED_RESTRICTIONS_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
-				contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{
-				})
+				contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{})
 				Expect(contextBasedRestrictionsService).ToNot(BeNil())
 				Expect(serviceErr).To(BeNil())
 				ClearTestEnvironment(testEnvironment)
@@ -104,8 +103,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 			})
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
-				contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{
-				})
+				contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{})
 				err := contextBasedRestrictionsService.SetServiceURL("https://testService/api")
 				Expect(err).To(BeNil())
 				Expect(contextBasedRestrictionsService).ToNot(BeNil())
@@ -123,13 +121,12 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CONTEXT_BASED_RESTRICTIONS_URL": "https://contextbasedrestrictionsv1/api",
+				"CONTEXT_BASED_RESTRICTIONS_URL":       "https://contextbasedrestrictionsv1/api",
 				"CONTEXT_BASED_RESTRICTIONS_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
-			contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{
-			})
+			contextBasedRestrictionsService, serviceErr := contextbasedrestrictionsv1.NewContextBasedRestrictionsV1UsingExternalConfig(&contextbasedrestrictionsv1.ContextBasedRestrictionsV1Options{})
 
 			It(`Instantiate service client with error`, func() {
 				Expect(contextBasedRestrictionsService).To(BeNil())
@@ -140,7 +137,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CONTEXT_BASED_RESTRICTIONS_AUTH_TYPE":   "NOAuth",
+				"CONTEXT_BASED_RESTRICTIONS_AUTH_TYPE": "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
@@ -820,14 +817,14 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 				Expect(contextBasedRestrictionsService).ToNot(BeNil())
 
 				listZonesOptionsModel := &contextbasedrestrictionsv1.ListZonesOptions{
-					AccountID: core.StringPtr("testString"),
+					AccountID:      core.StringPtr("testString"),
 					XCorrelationID: core.StringPtr("testString"),
-					TransactionID: core.StringPtr("testString"),
-					Name: core.StringPtr("testString"),
-					Sort: core.StringPtr("testString"),
-					Limit: core.Int64Ptr(int64(10)),
-					View: core.StringPtr("summary"),
-					Sharing: core.StringPtr("local"),
+					TransactionID:  core.StringPtr("testString"),
+					Name:           core.StringPtr("testString"),
+					Sort:           core.StringPtr("testString"),
+					Limit:          core.Int64Ptr(int64(10)),
+					View:           core.StringPtr("summary"),
+					Sharing:        core.StringPtr("local"),
 				}
 
 				pager, err := contextBasedRestrictionsService.NewZonesPager(listZonesOptionsModel)
@@ -852,14 +849,14 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 				Expect(contextBasedRestrictionsService).ToNot(BeNil())
 
 				listZonesOptionsModel := &contextbasedrestrictionsv1.ListZonesOptions{
-					AccountID: core.StringPtr("testString"),
+					AccountID:      core.StringPtr("testString"),
 					XCorrelationID: core.StringPtr("testString"),
-					TransactionID: core.StringPtr("testString"),
-					Name: core.StringPtr("testString"),
-					Sort: core.StringPtr("testString"),
-					Limit: core.Int64Ptr(int64(10)),
-					View: core.StringPtr("summary"),
-					Sharing: core.StringPtr("local"),
+					TransactionID:  core.StringPtr("testString"),
+					Name:           core.StringPtr("testString"),
+					Sort:           core.StringPtr("testString"),
+					Limit:          core.Int64Ptr(int64(10)),
+					View:           core.StringPtr("summary"),
+					Sharing:        core.StringPtr("local"),
 				}
 
 				pager, err := contextBasedRestrictionsService.NewZonesPager(listZonesOptionsModel)
@@ -3880,7 +3877,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
+					fmt.Fprintf(res, "%s", `{"assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
 				}))
 			})
 			It(`Invoke CreateZoneAssignment successfully with retries`, func() {
@@ -3967,7 +3964,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
+					fmt.Fprintf(res, "%s", `{"assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
 				}))
 			})
 			It(`Invoke CreateZoneAssignment successfully`, func() {
@@ -4184,7 +4181,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"count": 5, "assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
+					fmt.Fprintf(res, "%s", `{"count": 5, "assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
 				}))
 			})
 			It(`Invoke ListZoneAssignments successfully with retries`, func() {
@@ -4255,7 +4252,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"count": 5, "assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
+					fmt.Fprintf(res, "%s", `{"count": 5, "assignments": [{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}]}`)
 				}))
 			})
 			It(`Invoke ListZoneAssignments successfully`, func() {
@@ -4444,7 +4441,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
 				}))
 			})
 			It(`Invoke GetZoneAssignment successfully with retries`, func() {
@@ -4504,7 +4501,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
 				}))
 			})
 			It(`Invoke GetZoneAssignment successfully`, func() {
@@ -4686,7 +4683,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
 				}))
 			})
 			It(`Invoke PatchZoneAssignment successfully with retries`, func() {
@@ -4751,7 +4748,7 @@ var _ = Describe(`ContextBasedRestrictionsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "crn": "CRN", "account_id": "AccountID", "target": {"type": "Account", "id": "ID"}, "zone": {"id": "ID"}, "operation": "apply", "status": "accepted", "resources": [{"target": {"type": "Account", "id": "ID"}, "zone": {"resource_created": {"id": "ID"}, "error_message": {"errors": [{"code": "Code", "message": "Message", "more_info": "MoreInfo", "target": {"type": "field", "name": "Name", "value": "Value"}, "cause": "Cause"}], "trace": "Trace", "status_code": 10}}}], "href": "Href", "created_at": "2019-01-01T12:00:00.000Z", "created_by_id": "CreatedByID", "last_modified_at": "2019-01-01T12:00:00.000Z", "last_modified_by_id": "LastModifiedByID"}`)
 				}))
 			})
 			It(`Invoke PatchZoneAssignment successfully`, func() {

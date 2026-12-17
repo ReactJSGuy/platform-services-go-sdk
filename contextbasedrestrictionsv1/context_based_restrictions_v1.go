@@ -1961,13 +1961,14 @@ type Address struct {
 // Constants associated with the Address.Type property.
 // The type of address.
 const (
-	AddressTypeInstanceConst = "instance"
-	AddressTypeIpaddressConst = "ipAddress"
-	AddressTypeIprangeConst = "ipRange"
+	AddressTypeInstanceConst   = "instance"
+	AddressTypeIpaddressConst  = "ipAddress"
+	AddressTypeIprangeConst    = "ipRange"
 	AddressTypeServicerefConst = "serviceRef"
-	AddressTypeSubnetConst = "subnet"
-	AddressTypeVPCConst = "vpc"
+	AddressTypeSubnetConst     = "subnet"
+	AddressTypeVPCConst        = "vpc"
 )
+
 func (*Address) isaAddress() bool {
 	return true
 }
@@ -2065,13 +2066,13 @@ type CreateRuleOptions struct {
 
 // Constants associated with the CreateRuleOptions.EnforcementMode property.
 // The rule enforcement mode:
-//  * `enabled` - The restrictions are enforced and reported. This is the default.
-//  * `disabled` - The restrictions are disabled. Nothing is enforced or reported.
-//  * `report` - The restrictions are evaluated and reported, but not enforced.
+//   - `enabled` - The restrictions are enforced and reported. This is the default.
+//   - `disabled` - The restrictions are disabled. Nothing is enforced or reported.
+//   - `report` - The restrictions are evaluated and reported, but not enforced.
 const (
 	CreateRuleOptionsEnforcementModeDisabledConst = "disabled"
-	CreateRuleOptionsEnforcementModeEnabledConst = "enabled"
-	CreateRuleOptionsEnforcementModeReportConst = "report"
+	CreateRuleOptionsEnforcementModeEnabledConst  = "enabled"
+	CreateRuleOptionsEnforcementModeReportConst   = "report"
 )
 
 // NewCreateRuleOptions : Instantiate CreateRuleOptions
@@ -2508,16 +2509,16 @@ type EnterpriseTarget struct {
 // Constants associated with the EnterpriseTarget.Type property.
 // The type of the enterprise target.
 const (
-	EnterpriseTargetTypeAccountConst = "Account"
+	EnterpriseTargetTypeAccountConst      = "Account"
 	EnterpriseTargetTypeAccountgroupConst = "AccountGroup"
-	EnterpriseTargetTypeEnterpriseConst = "Enterprise"
+	EnterpriseTargetTypeEnterpriseConst   = "Enterprise"
 )
 
 // NewEnterpriseTarget : Instantiate EnterpriseTarget (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewEnterpriseTarget(typeVar string, id string) (_model *EnterpriseTarget, err error) {
 	_model = &EnterpriseTarget{
 		Type: core.StringPtr(typeVar),
-		ID: core.StringPtr(id),
+		ID:   core.StringPtr(id),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -2642,8 +2643,8 @@ type ErrorTarget struct {
 // Constants associated with the ErrorTarget.Type property.
 // The error target type.
 const (
-	ErrorTargetTypeFieldConst = "field"
-	ErrorTargetTypeHeaderConst = "header"
+	ErrorTargetTypeFieldConst     = "field"
+	ErrorTargetTypeHeaderConst    = "header"
 	ErrorTargetTypeParameterConst = "parameter"
 )
 
@@ -3020,7 +3021,7 @@ type ListAvailableServicerefTargetsOptions struct {
 // Constants associated with the ListAvailableServicerefTargetsOptions.Type property.
 // Specifies the types of services to retrieve.
 const (
-	ListAvailableServicerefTargetsOptionsTypeAllConst = "all"
+	ListAvailableServicerefTargetsOptionsTypeAllConst             = "all"
 	ListAvailableServicerefTargetsOptionsTypePlatformServiceConst = "platform_service"
 )
 
@@ -3109,8 +3110,8 @@ type ListRulesOptions struct {
 // The rule's `enforcement_mode` attribute.
 const (
 	ListRulesOptionsEnforcementModeDisabledConst = "disabled"
-	ListRulesOptionsEnforcementModeEnabledConst = "enabled"
-	ListRulesOptionsEnforcementModeReportConst = "report"
+	ListRulesOptionsEnforcementModeEnabledConst  = "enabled"
+	ListRulesOptionsEnforcementModeReportConst   = "report"
 )
 
 // NewListRulesOptions : Instantiate ListRulesOptions
@@ -3244,18 +3245,18 @@ type ListZoneAssignmentsOptions struct {
 // Constants associated with the ListZoneAssignmentsOptions.TargetType property.
 // The type of the target enterprise entity (e.g. `Account`).
 const (
-	ListZoneAssignmentsOptionsTargetTypeAccountConst = "Account"
+	ListZoneAssignmentsOptionsTargetTypeAccountConst      = "Account"
 	ListZoneAssignmentsOptionsTargetTypeAccountgroupConst = "AccountGroup"
-	ListZoneAssignmentsOptionsTargetTypeEnterpriseConst = "Enterprise"
+	ListZoneAssignmentsOptionsTargetTypeEnterpriseConst   = "Enterprise"
 )
 
 // Constants associated with the ListZoneAssignmentsOptions.Status property.
 // The status of the zone assignment.
 const (
-	ListZoneAssignmentsOptionsStatusAcceptedConst = "accepted"
-	ListZoneAssignmentsOptionsStatusFailureConst = "failure"
+	ListZoneAssignmentsOptionsStatusAcceptedConst   = "accepted"
+	ListZoneAssignmentsOptionsStatusFailureConst    = "failure"
 	ListZoneAssignmentsOptionsStatusInProgressConst = "in_progress"
-	ListZoneAssignmentsOptionsStatusSucceededConst = "succeeded"
+	ListZoneAssignmentsOptionsStatusSucceededConst  = "succeeded"
 	ListZoneAssignmentsOptionsStatusSupersededConst = "superseded"
 )
 
@@ -3371,25 +3372,25 @@ type ListZonesOptions struct {
 
 // Constants associated with the ListZonesOptions.View property.
 // The zone listing view:
-//   * `summary` - Returns summary zone definitions with address previews. This is the default.
-//   * `full` - Returns full zone definitions with all addresses. Requires the `limit` query parameter.
+//   - `summary` - Returns summary zone definitions with address previews. This is the default.
+//   - `full` - Returns full zone definitions with all addresses. Requires the `limit` query parameter.
 const (
-	ListZonesOptionsViewFullConst = "full"
+	ListZonesOptionsViewFullConst    = "full"
 	ListZonesOptionsViewSummaryConst = "summary"
 )
 
 // Constants associated with the ListZonesOptions.Sharing property.
 // Filter zones by their sharing status relative to the requesting account. If omitted, all zones accessible to the
 // account are returned (both local and received).
-//   * `local` - Returns only zones owned by this account
-//   * `local_shared` - Returns only zones owned by this account that are shared with at least one other account
-//   * `local_not_shared` - Returns only zones owned by this account that are not shared with any other account
-//   * `received` - Returns only zones that another account has shared with this account.
+//   - `local` - Returns only zones owned by this account
+//   - `local_shared` - Returns only zones owned by this account that are shared with at least one other account
+//   - `local_not_shared` - Returns only zones owned by this account that are not shared with any other account
+//   - `received` - Returns only zones that another account has shared with this account.
 const (
-	ListZonesOptionsSharingLocalConst = "local"
+	ListZonesOptionsSharingLocalConst          = "local"
 	ListZonesOptionsSharingLocalNotSharedConst = "local_not_shared"
-	ListZonesOptionsSharingLocalSharedConst = "local_shared"
-	ListZonesOptionsSharingReceivedConst = "received"
+	ListZonesOptionsSharingLocalSharedConst    = "local_shared"
+	ListZonesOptionsSharingReceivedConst       = "received"
 )
 
 // NewListZonesOptions : Instantiate ListZonesOptions
@@ -3586,7 +3587,7 @@ type PatchZoneAssignmentOptions struct {
 func (*ContextBasedRestrictionsV1) NewPatchZoneAssignmentOptions(zoneAssignmentID string, ifMatch string) *PatchZoneAssignmentOptions {
 	return &PatchZoneAssignmentOptions{
 		ZoneAssignmentID: core.StringPtr(zoneAssignmentID),
-		IfMatch: core.StringPtr(ifMatch),
+		IfMatch:          core.StringPtr(ifMatch),
 	}
 }
 
@@ -3671,19 +3672,19 @@ type ReplaceRuleOptions struct {
 
 // Constants associated with the ReplaceRuleOptions.EnforcementMode property.
 // The rule enforcement mode:
-//  * `enabled` - The restrictions are enforced and reported. This is the default.
-//  * `disabled` - The restrictions are disabled. Nothing is enforced or reported.
-//  * `report` - The restrictions are evaluated and reported, but not enforced.
+//   - `enabled` - The restrictions are enforced and reported. This is the default.
+//   - `disabled` - The restrictions are disabled. Nothing is enforced or reported.
+//   - `report` - The restrictions are evaluated and reported, but not enforced.
 const (
 	ReplaceRuleOptionsEnforcementModeDisabledConst = "disabled"
-	ReplaceRuleOptionsEnforcementModeEnabledConst = "enabled"
-	ReplaceRuleOptionsEnforcementModeReportConst = "report"
+	ReplaceRuleOptionsEnforcementModeEnabledConst  = "enabled"
+	ReplaceRuleOptionsEnforcementModeReportConst   = "report"
 )
 
 // NewReplaceRuleOptions : Instantiate ReplaceRuleOptions
 func (*ContextBasedRestrictionsV1) NewReplaceRuleOptions(ruleID string, ifMatch string) *ReplaceRuleOptions {
 	return &ReplaceRuleOptions{
-		RuleID: core.StringPtr(ruleID),
+		RuleID:  core.StringPtr(ruleID),
 		IfMatch: core.StringPtr(ifMatch),
 	}
 }
@@ -3792,7 +3793,7 @@ type ReplaceZoneOptions struct {
 // NewReplaceZoneOptions : Instantiate ReplaceZoneOptions
 func (*ContextBasedRestrictionsV1) NewReplaceZoneOptions(zoneID string, ifMatch string) *ReplaceZoneOptions {
 	return &ReplaceZoneOptions{
-		ZoneID: core.StringPtr(zoneID),
+		ZoneID:  core.StringPtr(zoneID),
 		IfMatch: core.StringPtr(ifMatch),
 	}
 }
@@ -3911,7 +3912,7 @@ type ResourceAttribute struct {
 // NewResourceAttribute : Instantiate ResourceAttribute (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewResourceAttribute(name string, value string) (_model *ResourceAttribute, err error) {
 	_model = &ResourceAttribute{
-		Name: core.StringPtr(name),
+		Name:  core.StringPtr(name),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -3958,7 +3959,7 @@ type ResourceTagAttribute struct {
 // NewResourceTagAttribute : Instantiate ResourceTagAttribute (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewResourceTagAttribute(name string, value string) (_model *ResourceTagAttribute, err error) {
 	_model = &ResourceTagAttribute{
-		Name: core.StringPtr(name),
+		Name:  core.StringPtr(name),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -4034,13 +4035,13 @@ type Rule struct {
 
 // Constants associated with the Rule.EnforcementMode property.
 // The rule enforcement mode:
-//  * `enabled` - The restrictions are enforced and reported. This is the default.
-//  * `disabled` - The restrictions are disabled. Nothing is enforced or reported.
-//  * `report` - The restrictions are evaluated and reported, but not enforced.
+//   - `enabled` - The restrictions are enforced and reported. This is the default.
+//   - `disabled` - The restrictions are disabled. Nothing is enforced or reported.
+//   - `report` - The restrictions are evaluated and reported, but not enforced.
 const (
 	RuleEnforcementModeDisabledConst = "disabled"
-	RuleEnforcementModeEnabledConst = "enabled"
-	RuleEnforcementModeReportConst = "report"
+	RuleEnforcementModeEnabledConst  = "enabled"
+	RuleEnforcementModeReportConst   = "report"
 )
 
 // UnmarshalRule unmarshals an instance of Rule from the specified map of raw messages.
@@ -4152,7 +4153,7 @@ type RuleContextAttribute struct {
 // NewRuleContextAttribute : Instantiate RuleContextAttribute (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewRuleContextAttribute(name string, value string) (_model *RuleContextAttribute, err error) {
 	_model = &RuleContextAttribute{
-		Name: core.StringPtr(name),
+		Name:  core.StringPtr(name),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -4509,6 +4510,9 @@ type ZoneAssignment struct {
 	// The zone that was assigned.
 	Zone *ZoneAssignmentZone `json:"zone" validate:"required"`
 
+	// The last or in-progress enterprise operation on the zone assignment.
+	Operation *string `json:"operation" validate:"required"`
+
 	// The current status of the zone assignment.
 	Status *string `json:"status" validate:"required"`
 
@@ -4531,13 +4535,21 @@ type ZoneAssignment struct {
 	LastModifiedByID *string `json:"last_modified_by_id" validate:"required"`
 }
 
+// Constants associated with the ZoneAssignment.Operation property.
+// The last or in-progress enterprise operation on the zone assignment.
+const (
+	ZoneAssignmentOperationApplyConst  = "apply"
+	ZoneAssignmentOperationRemoveConst = "remove"
+	ZoneAssignmentOperationUpdateConst = "update"
+)
+
 // Constants associated with the ZoneAssignment.Status property.
 // The current status of the zone assignment.
 const (
-	ZoneAssignmentStatusAcceptedConst = "accepted"
-	ZoneAssignmentStatusFailureConst = "failure"
+	ZoneAssignmentStatusAcceptedConst   = "accepted"
+	ZoneAssignmentStatusFailureConst    = "failure"
 	ZoneAssignmentStatusInProgressConst = "in_progress"
-	ZoneAssignmentStatusSucceededConst = "succeeded"
+	ZoneAssignmentStatusSucceededConst  = "succeeded"
 	ZoneAssignmentStatusSupersededConst = "superseded"
 )
 
@@ -4567,6 +4579,11 @@ func UnmarshalZoneAssignment(m map[string]json.RawMessage, result interface{}) (
 	err = core.UnmarshalModel(m, "zone", &obj.Zone, UnmarshalZoneAssignmentZone)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "zone-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "operation", &obj.Operation)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "operation-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
@@ -4695,6 +4712,9 @@ type ZoneAssignmentSummary struct {
 	// The zone that was assigned.
 	Zone *ZoneAssignmentSummaryZone `json:"zone" validate:"required"`
 
+	// The last or in-progress enterprise operation on the zone assignment.
+	Operation *string `json:"operation" validate:"required"`
+
 	// The current status of the zone assignment.
 	Status *string `json:"status" validate:"required"`
 
@@ -4714,13 +4734,21 @@ type ZoneAssignmentSummary struct {
 	LastModifiedByID *string `json:"last_modified_by_id" validate:"required"`
 }
 
+// Constants associated with the ZoneAssignmentSummary.Operation property.
+// The last or in-progress enterprise operation on the zone assignment.
+const (
+	ZoneAssignmentSummaryOperationApplyConst  = "apply"
+	ZoneAssignmentSummaryOperationRemoveConst = "remove"
+	ZoneAssignmentSummaryOperationUpdateConst = "update"
+)
+
 // Constants associated with the ZoneAssignmentSummary.Status property.
 // The current status of the zone assignment.
 const (
-	ZoneAssignmentSummaryStatusAcceptedConst = "accepted"
-	ZoneAssignmentSummaryStatusFailureConst = "failure"
+	ZoneAssignmentSummaryStatusAcceptedConst   = "accepted"
+	ZoneAssignmentSummaryStatusFailureConst    = "failure"
 	ZoneAssignmentSummaryStatusInProgressConst = "in_progress"
-	ZoneAssignmentSummaryStatusSucceededConst = "succeeded"
+	ZoneAssignmentSummaryStatusSucceededConst  = "succeeded"
 	ZoneAssignmentSummaryStatusSupersededConst = "superseded"
 )
 
@@ -4750,6 +4778,11 @@ func UnmarshalZoneAssignmentSummary(m map[string]json.RawMessage, result interfa
 	err = core.UnmarshalModel(m, "zone", &obj.Zone, UnmarshalZoneAssignmentSummaryZone)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "zone-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "operation", &obj.Operation)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "operation-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
@@ -4798,9 +4831,9 @@ type ZoneAssignmentSummaryTarget struct {
 // Constants associated with the ZoneAssignmentSummaryTarget.Type property.
 // The type of the enterprise target.
 const (
-	ZoneAssignmentSummaryTargetTypeAccountConst = "Account"
+	ZoneAssignmentSummaryTargetTypeAccountConst      = "Account"
 	ZoneAssignmentSummaryTargetTypeAccountgroupConst = "AccountGroup"
-	ZoneAssignmentSummaryTargetTypeEnterpriseConst = "Enterprise"
+	ZoneAssignmentSummaryTargetTypeEnterpriseConst   = "Enterprise"
 )
 
 // UnmarshalZoneAssignmentSummaryTarget unmarshals an instance of ZoneAssignmentSummaryTarget from the specified map of raw messages.
@@ -4850,9 +4883,9 @@ type ZoneAssignmentTarget struct {
 // Constants associated with the ZoneAssignmentTarget.Type property.
 // The type of the enterprise target.
 const (
-	ZoneAssignmentTargetTypeAccountConst = "Account"
+	ZoneAssignmentTargetTypeAccountConst      = "Account"
 	ZoneAssignmentTargetTypeAccountgroupConst = "AccountGroup"
-	ZoneAssignmentTargetTypeEnterpriseConst = "Enterprise"
+	ZoneAssignmentTargetTypeEnterpriseConst   = "Enterprise"
 )
 
 // UnmarshalZoneAssignmentTarget unmarshals an instance of ZoneAssignmentTarget from the specified map of raw messages.
@@ -5149,7 +5182,7 @@ const (
 // NewAddressIPAddress : Instantiate AddressIPAddress (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewAddressIPAddress(typeVar string, value string) (_model *AddressIPAddress, err error) {
 	_model = &AddressIPAddress{
-		Type: core.StringPtr(typeVar),
+		Type:  core.StringPtr(typeVar),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -5207,7 +5240,7 @@ const (
 // NewAddressIPAddressRange : Instantiate AddressIPAddressRange (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewAddressIPAddressRange(typeVar string, value string) (_model *AddressIPAddressRange, err error) {
 	_model = &AddressIPAddressRange{
-		Type: core.StringPtr(typeVar),
+		Type:  core.StringPtr(typeVar),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -5265,7 +5298,7 @@ const (
 // NewAddressInstance : Instantiate AddressInstance (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewAddressInstance(typeVar string, value string) (_model *AddressInstance, err error) {
 	_model = &AddressInstance{
-		Type: core.StringPtr(typeVar),
+		Type:  core.StringPtr(typeVar),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -5324,7 +5357,7 @@ const (
 func (*ContextBasedRestrictionsV1) NewAddressServiceRef(typeVar string, ref *ServiceRefValue) (_model *AddressServiceRef, err error) {
 	_model = &AddressServiceRef{
 		Type: core.StringPtr(typeVar),
-		Ref: ref,
+		Ref:  ref,
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -5381,7 +5414,7 @@ const (
 // NewAddressSubnet : Instantiate AddressSubnet (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewAddressSubnet(typeVar string, value string) (_model *AddressSubnet, err error) {
 	_model = &AddressSubnet{
-		Type: core.StringPtr(typeVar),
+		Type:  core.StringPtr(typeVar),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -5439,7 +5472,7 @@ const (
 // NewAddressVPC : Instantiate AddressVPC (Generic Model Constructor)
 func (*ContextBasedRestrictionsV1) NewAddressVPC(typeVar string, value string) (_model *AddressVPC, err error) {
 	_model = &AddressVPC{
-		Type: core.StringPtr(typeVar),
+		Type:  core.StringPtr(typeVar),
 		Value: core.StringPtr(value),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -5475,13 +5508,11 @@ func UnmarshalAddressVPC(m map[string]json.RawMessage, result interface{}) (err 
 	return
 }
 
-//
 // ZonesPager can be used to simplify the use of the "ListZones" method.
-//
 type ZonesPager struct {
-	hasNext bool
-	options *ListZonesOptions
-	client  *ContextBasedRestrictionsV1
+	hasNext     bool
+	options     *ListZonesOptions
+	client      *ContextBasedRestrictionsV1
 	pageContext struct {
 		next *string
 	}

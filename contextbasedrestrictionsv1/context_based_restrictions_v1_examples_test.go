@@ -630,7 +630,7 @@ var _ = Describe(`ContextBasedRestrictionsV1 Examples Tests`, func() {
 			if err != nil {
 				panic(err)
 			}
-			if response.StatusCode != 200 && response.StatusCode != 204 {
+			if response.StatusCode != 200 {
 				fmt.Printf("\nUnexpected response status code received from DeleteZoneAssignment(): %d\n", response.StatusCode)
 			}
 
@@ -638,7 +638,7 @@ var _ = Describe(`ContextBasedRestrictionsV1 Examples Tests`, func() {
 			fmt.Printf("\nDeleteZoneAssignment() response status code: %d\n", response.StatusCode)
 
 			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(BeElementOf(200, 204))
+			Expect(response.StatusCode).To(Equal(200))
 
 			// The deletion is processed asynchronously, and a zone can't be deleted while an
 			// assignment still references it. Wait until the assignment is gone (404).
